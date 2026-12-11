@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#3d0508">
+<title>Rahul & Anu – Wedding Invitation</title>
+<meta property="og:title" content="Rahul & Anu are getting married 💍">
+<meta property="og:description" content="Tap to open your invitation">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@500;700&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#7a0f14; --deep:#2a0306; --wine:#4a070c; --gold:#d8b46a; --gold2:#f3d99a;
+  --cream:#fbf4e6; --ink:#3a1a10;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'Cormorant Garamond',serif; color:var(--cream); text-align:center;
+  background:radial-gradient(120% 80% at 50% 0%,#5a0a0f 0%,var(--wine) 40%,var(--deep) 100%) fixed;
+  overflow-x:hidden; user-select:none; -webkit-user-select:none;
+}
+body.locked{overflow:hidden}
+.ml{font-family:'Manjari',sans-serif}
+.cinzel{font-family:'Cinzel',serif;letter-spacing:4px;text-transform:uppercase}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+.shimmer{
+  background:linear-gradient(110deg,#9a7330 10%,#d8b46a 30%,#fff3c4 45%,#d8b46a 60%,#9a7330 85%);
+  background-size:250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:shine 4s linear infinite;
+}
+@keyframes shine{to{background-position:-250% 0}}
+
+/* ============ INTRO SCENES ============ */
+.scene{
+  position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 1s ease;z-index:20;overflow:hidden;
+}
+.scene.active{opacity:1;pointer-events:auto}
+.hint{
+  position:absolute;bottom:9%;left:0;right:0;font-size:14px;color:var(--gold);
+  letter-spacing:3px;text-transform:uppercase;font-family:'Cinzel',serif;
+  animation:bob 1.8s ease-in-out infinite;opacity:0;transition:opacity .6s
+}
+.hint.on{opacity:1}
+.hint .ml{display:block;letter-spacing:1px;text-transform:none;font-size:14px;margin-top:4px;opacity:.8}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.skip{position:fixed;top:16px;right:16px;z-index:40;font-size:12px;color:var(--gold);opacity:.7;
+  border:1px solid rgba(216,180,106,.4);border-radius:20px;padding:6px 14px;background:rgba(0,0,0,.25);
+  font-family:'Cinzel',serif;letter-spacing:2px;cursor:pointer}
+.progress{position:fixed;top:22px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:40}
+.progress i{width:7px;height:7px;border-radius:50%;background:rgba(216,180,106,.3);transition:.4s}
+.progress i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+
+/* --- Scene 1: Envelope --- */
+#s-env{background:radial-gradient(circle at 50% 40%,#5c0b11,#1d0204 75%)}
+.env-title{position:absolute;top:13%;padding:0 20px}
+.env-title .small{font-size:13px;color:var(--gold)}
+.env-title h2{font-size:40px;margin-top:6px}
+.envelope{position:relative;width:300px;height:200px;perspective:1200px;transition:transform 1s ease;margin-top:40px}
+.env-back{position:absolute;inset:0;background:linear-gradient(#cdb994,#b9a27a);border-radius:6px;box-shadow:0 25px 50px rgba(0,0,0,.6)}
+.letter{
+  position:absolute;left:14px;right:14px;top:8px;height:184px;z-index:2;border-radius:4px;
+  background:linear-gradient(#fffaf0,#f4e8cf);color:var(--ink);padding:20px 14px;
+  transition:transform 1.3s cubic-bezier(.3,.8,.3,1) .7s, box-shadow 1s; cursor:pointer;
+  border:1px solid #e2cf9f;
+}
+.letter::before{content:"";position:absolute;inset:6px;border:1px solid #d8b46a;border-radius:2px;pointer-events:none}
+.letter .dear{font-size:15px;font-style:italic;color:#7a5a2a}
+.letter .lnames{font-size:38px;color:var(--red);margin:6px 0 2px}
+.letter .lsub{font-size:12px;letter-spacing:2px;font-family:'Cinzel',serif;color:#8a6a35}
+.env-front{
+  position:absolute;inset:0;z-index:3;border-radius:6px;
+  background:linear-gradient(160deg,#e9dcc0,#d4c19b);
+  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+}
+.flap{
+  position:absolute;top:0;left:0;width:100%;height:62%;z-index:4;transform-origin:top center;
+  background:linear-gradient(#dccbaa,#c8b38a);clip-path:polygon(0 0,100% 0,50% 100%);
+  transition:transform .9s ease, z-index 0s .45s;
+}
+.seal{
+  position:absolute;left:50%;top:62%;width:74px;height:74px;margin:-37px 0 0 -37px;z-index:6;cursor:pointer;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#d2333b,#8e1017 55%,#5c070c);
+  box-shadow:0 0 0 4px #8e1017,0 0 0 7px rgba(142,16,23,.5),0 8px 18px rgba(0,0,0,.5);
+  font-family:'Cinzel',serif;font-weight:700;color:#f6c9a0;font-size:20px;letter-spacing:1px;
+  text-shadow:0 -1px 0 rgba(0,0,0,.4);transition:transform .6s, opacity .6s;
+  animation:sealPulse 2s infinite;
+}
+@keyframes sealPulse{50%{box-shadow:0 0 0 4px #8e1017,0 0 0 12px rgba(216,180,106,.25),0 8px 18px rgba(0,0,0,.5)}}
+.envelope.open .seal{transform:scale(1.6) rotate(25deg);opacity:0;pointer-events:none}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .letter{transform:translateY(-135px);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.envelope.open{transform:translateY(70px)}
+
+/* --- Scene 2: Curtain --- */
+#s-curtain{background:#120102}
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(255,220,150,.28),transparent 70%),
+             radial-gradient(circle at 50% 120%,#4a070c,#120102 70%)}
+.stage .small{font-size:13px;color:var(--gold);opacity:0;transition:1s 1.6s}
+.stage .bignames{font-size:78px;line-height:1;margin:14px 0;opacity:0;transform:scale(.85);transition:1.4s 1.8s}
+.stage .bignames span{display:block;font-size:46px}
+.stage .tag{font-size:20px;font-style:italic;opacity:0;transition:1s 2.4s}
+.stage .btn{opacity:0;transition:1s 3s}
+#s-curtain.open .stage .small,#s-curtain.open .stage .tag,#s-curtain.open .stage .btn{opacity:1}
+#s-curtain.open .stage .bignames{opacity:1;transform:none}
+.drape{position:absolute;top:0;bottom:0;width:51%;z-index:3;transition:transform 2.6s cubic-bezier(.7,0,.25,1);
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.45),transparent 12%,transparent 88%,rgba(0,0,0,.45)),
+    repeating-linear-gradient(90deg,#6d0b10 0,#a3161d 14px,#c42029 22px,#a3161d 30px,#6d0b10 44px);
+  box-shadow:inset 0 -80px 120px rgba(0,0,0,.5)}
+.drape.l{left:0;transform-origin:left}
+.drape.r{right:0;transform-origin:right}
+#s-curtain.open .drape.l{transform:translateX(-78%) scaleX(.45)}
+#s-curtain.open .drape.r{transform:translateX(78%) scaleX(.45)}
+.valance{position:absolute;top:0;left:0;right:0;height:70px;z-index:4;
+  background:linear-gradient(#5c070c,#8e1017);box-shadow:0 8px 20px rgba(0,0,0,.6)}
+.valance::after{content:"";position:absolute;left:0;right:0;bottom:-16px;height:18px;
+  background:radial-gradient(circle at 50% 0,#d8b46a 0 7px,transparent 8px) 0 0/28px 18px repeat-x}
+.tassel{position:absolute;top:50%;z-index:5;width:16px;height:60px;transition:opacity .5s}
+.tassel::before{content:"";position:absolute;left:6px;top:-40px;width:3px;height:44px;background:var(--gold)}
+.tassel::after{content:"";position:absolute;left:0;top:0;width:16px;height:46px;border-radius:8px 8px 3px 3px;
+  background:repeating-linear-gradient(90deg,#d8b46a 0 2px,#9a7330 2px 4px)}
+.tassel.l{left:calc(51% - 30px)} .tassel.r{right:calc(51% - 30px)}
+#s-curtain.open .tassel{opacity:0}
+#s-curtain .hint{z-index:6}
+
+/* --- Scene 3: Lamp --- */
+#s-lamp{background:radial-gradient(circle at 50% 35%,#2b0507,#090001 70%)}
+#s-lamp .glow{position:absolute;left:50%;top:38%;width:10px;height:10px;border-radius:50%;
+  transform:translate(-50%,-50%);transition:box-shadow 1s;pointer-events:none}
+.lamp-title{position:absolute;top:10%;padding:0 24px}
+.lamp-title h2{font-size:38px;color:var(--gold)}
+.lamp-title p{font-size:17px;opacity:.85;margin-top:6px}
+#lamp{width:170px;height:272px;cursor:pointer;margin-top:-20px;filter:drop-shadow(0 10px 25px rgba(0,0,0,.7))}
+.flame{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.flame.lit{transform:scale(1)}
+.flame.lit .fl{animation:flicker .18s infinite alternate}
+.fl{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flicker{from{transform:scaleY(1) skewX(-2deg)}to{transform:scaleY(1.12) skewX(2deg)}}
+.blessing{position:absolute;bottom:6%;left:0;right:0;opacity:0;transition:1.2s;padding:0 30px}
+.blessing.on{opacity:1}
+.blessing p{font-size:22px;font-style:italic}
+
+/* --- Scene 4: Scratch --- */
+#s-scratch{background:radial-gradient(circle at 50% 40%,#5c0b11,#1d0204 75%)}
+#s-scratch h2{font-size:40px;color:var(--gold);margin-bottom:6px}
+#s-scratch .sub{font-size:17px;opacity:.85;margin-bottom:28px}
+.scratch-wrap{position:relative;width:300px;height:190px;border-radius:16px;overflow:hidden;
+  box-shadow:0 0 0 2px var(--gold),0 0 0 8px rgba(216,180,106,.15),0 20px 40px rgba(0,0,0,.6)}
+.scratch-under{position:absolute;inset:0;background:linear-gradient(135deg,#fffaf0,#f1e2c2);color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+.scratch-under .day{font-family:'Cinzel',serif;letter-spacing:3px;font-size:13px;color:#8a6a35}
+.scratch-under .num{font-family:'Cinzel',serif;font-size:58px;font-weight:700;color:var(--red);line-height:1.05}
+.scratch-under .mon{font-size:22px;font-style:italic}
+.scratch-under .time{font-size:14px;margin-top:4px;color:#8a6a35}
+#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}
+.finger{position:absolute;font-size:34px;left:40%;top:45%;pointer-events:none;animation:swipe 1.6s ease-in-out infinite;z-index:2}
+@keyframes swipe{0%{transform:translate(-50px,10px) rotate(-10deg)}50%{transform:translate(50px,-10px) rotate(10deg)}100%{transform:translate(-50px,10px) rotate(-10deg)}}
+
+/* buttons */
+.btn{display:inline-block;margin-top:22px;padding:13px 30px;border-radius:40px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#f3d99a,#c99a45);color:#3d0508;font-family:'Cinzel',serif;
+  font-weight:700;font-size:14px;letter-spacing:2px;text-decoration:none;
+  box-shadow:0 6px 20px rgba(216,180,106,.35);transition:transform .2s}
+.btn:active{transform:scale(.95)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:none}
+
+/* ============ MAIN INVITATION ============ */
+main{max-width:480px;margin:0 auto;padding:70px 22px 60px;opacity:0;transition:opacity 1.5s}
+main.show{opacity:1}
+section{margin-bottom:70px;opacity:0;transform:translateY(40px);transition:1s ease}
+section.in{opacity:1;transform:none}
+h3.sec{font-size:46px;margin-bottom:6px}
+.sec-sub{font-size:16px;opacity:.75;margin-bottom:24px;font-style:italic}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin:22px 0}
+.orn::before,.orn::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{transform:scaleX(-1)}
+
+.hero .small{font-size:12px;color:var(--gold)}
+.hero h1{font-size:84px;line-height:.95;margin:18px 0}
+.hero h1 span{display:block;font-size:44px;margin:4px 0}
+.hero .date{font-family:'Cinzel',serif;letter-spacing:3px;font-size:16px}
+.hero .hash{display:inline-block;margin-top:14px;padding:6px 16px;border:1px solid rgba(216,180,106,.4);
+  border-radius:20px;font-size:15px;color:var(--gold)}
+.hero p.text{font-size:19px;line-height:1.65;opacity:.9}
+
+/* countdown */
+.cd{display:flex;justify-content:center;gap:10px}
+.cd div{width:72px;perspective:300px}
+.cd b{display:block;font-family:'Cinzel',serif;font-size:30px;padding:14px 0;border-radius:10px;color:#fff;
+  background:linear-gradient(#5c0b11 50%,#4a070c 50%);border:1px solid rgba(216,180,106,.45);
+  box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.cd b.flip{animation:flip .5s}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+.cd small{display:block;margin-top:8px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--gold)}
+
+/* story deck */
+.deck{position:relative;height:340px;margin:10px auto 0;width:260px;cursor:pointer}
+.polaroid{position:absolute;left:0;top:0;width:260px;background:#fffaf0;padding:12px 12px 46px;border-radius:4px;
+  box-shadow:0 14px 30px rgba(0,0,0,.5);transition:transform .7s cubic-bezier(.3,.8,.3,1),z-index 0s .35s}
+.polaroid .ph{height:230px;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:70px;overflow:hidden}
+.polaroid .ph img{width:100%;height:100%;object-fit:cover}
+.polaroid .cap{position:absolute;bottom:10px;left:0;right:0;color:var(--ink);font-size:24px}
+.polaroid .yr{position:absolute;top:20px;right:20px;background:rgba(0,0,0,.4);color:#fff;font-family:'Cinzel',serif;font-size:11px;padding:3px 8px;border-radius:10px}
+.deck-hint{font-size:14px;opacity:.6;margin-top:6px;font-style:italic}
+
+/* event flip cards */
+.events{display:grid;gap:16px}
+.ev{height:170px;perspective:1000px;cursor:pointer}
+.ev-in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
+.ev.flipped .ev-in{transform:rotateY(180deg)}
+.ev-f,.ev-b{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;
+  border:1px solid rgba(216,180,106,.5)}
+.ev-f{background:linear-gradient(145deg,rgba(92,11,17,.9),rgba(42,3,6,.9))}
+.ev-f .ico{font-size:36px}
+.ev-f h4{font-size:36px;color:var(--gold);margin-top:2px}
+.ev-f .d{font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;opacity:.85}
+.ev-f .tap{position:absolute;bottom:10px;right:14px;font-size:11px;opacity:.5;font-family:'Cinzel',serif;letter-spacing:1px}
+.ev-b{background:linear-gradient(145deg,#fffaf0,#f1e2c2);color:var(--ink);transform:rotateY(180deg)}
+.ev-b .t{font-family:'Cinzel',serif;font-size:22px;color:var(--red);font-weight:700}
+.ev-b .p{font-size:18px;margin-top:6px}
+.ev-b .n{font-size:15px;font-style:italic;margin-top:8px;color:#8a6a35}
+
+/* dress code */
+.swatches{display:flex;justify-content:center;gap:16px}
+.sw{width:54px;height:54px;border-radius:50%;cursor:pointer;border:2px solid rgba(255,255,255,.25);
+  box-shadow:0 6px 14px rgba(0,0,0,.4);transition:transform .3s}
+.sw.on{transform:scale(1.2);border-color:var(--gold)}
+.sw-name{margin-top:16px;font-size:22px;font-style:italic;min-height:30px;color:var(--gold)}
+
+/* venue */
+.map{width:100%;height:220px;border:0;border-radius:16px;margin-top:18px;
+  box-shadow:0 0 0 2px var(--gold),0 14px 30px rgba(0,0,0,.5);filter:sepia(.25) saturate(.9)}
+.venue-name{font-size:26px;font-weight:600}
+.venue-addr{font-size:17px;opacity:.8}
+
+/* rsvp */
+.rsvp{background:linear-gradient(145deg,rgba(92,11,17,.6),rgba(42,3,6,.6));border:1px solid rgba(216,180,106,.4);
+  border-radius:20px;padding:26px 20px;text-align:left}
+.rsvp label{display:block;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold);margin:14px 0 8px}
+.rsvp input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(216,180,106,.4);
+  background:rgba(0,0,0,.3);color:#fff;font-family:inherit;font-size:18px;outline:none}
+.toggle{display:flex;gap:10px}
+.toggle button{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(216,180,106,.4);background:transparent;
+  color:var(--cream);font-family:inherit;font-size:17px;cursor:pointer;transition:.3s}
+.toggle button.on{background:var(--gold);color:var(--deep);font-weight:600}
+.stepper{display:flex;align-items:center;gap:18px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:22px;cursor:pointer}
+.stepper span{font-family:'Cinzel',serif;font-size:26px;min-width:30px;text-align:center}
+.rsvp .btn{width:100%;margin-top:24px;text-align:center}
+
+/* finale */
+.finale h3{font-size:50px}
+.finale p{font-size:19px;opacity:.85}
+.parents{font-size:17px;line-height:1.7;opacity:.85}
+footer{font-size:14px;opacity:.5;padding-bottom:30px}
+
+/* floating music button */
+#music{position:fixed;bottom:20px;right:18px;z-index:30;width:50px;height:50px;border-radius:50%;cursor:pointer;
+  border:1px solid var(--gold);background:rgba(42,3,6,.8);color:var(--gold);font-size:22px;display:none;
+  align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+#music.on{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* fx */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:61;
+  background:radial-gradient(#fff6d0,#d8b46a 60%,transparent 70%);animation:spark .8s forwards}
+@keyframes spark{to{transform:translateY(20px) scale(0);opacity:0}}
+.petal{position:fixed;top:-20px;width:12px;height:12px;border-radius:12px 0 12px 0;opacity:.75;z-index:5;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(600deg)}}
+</style>
+</head>
+<body class="locked">
+
+<canvas id="fx"></canvas>
+<div class="skip" id="skip">Skip ›</div>
+<div class="progress" id="progress"><i class="on"></i><i></i><i></i><i></i></div>
+
+<!-- ===== SCENE 1 : ENVELOPE ===== -->
+<div class="scene active" id="s-env">
+  <div class="env-title">
+    <p class="small cinzel" id="envFor">A special invitation</p>
+    <h2 class="script shimmer" id="envGuest">for you</h2>
+  </div>
+  <div class="envelope" id="envelope">
+    <div class="env-back"></div>
+    <div class="letter" id="letter">
+      <p class="dear" id="dear">Dear Guest,</p>
+      <p class="lnames script" id="lnames"></p>
+      <p class="lsub">REQUEST YOUR PRESENCE</p>
+    </div>
+    <div class="env-front"></div>
+    <div class="flap"></div>
+    <div class="seal" id="seal"></div>
+  </div>
+  <div class="hint on" id="h1">Tap the seal<span class="ml">മുദ്രയിൽ തൊടൂ</span></div>
+</div>
+
+<!-- ===== SCENE 2 : CURTAIN ===== -->
+<div class="scene" id="s-curtain">
+  <div class="stage">
+    <p class="small cinzel">The wedding of</p>
+    <h1 class="bignames script shimmer" id="stageNames"></h1>
+    <p class="tag">are tying the knot</p>
+    <button class="btn" id="toLamp">Continue ›</button>
+  </div>
+  <div class="drape l"></div><div class="drape r"></div>
+  <div class="valance"></div>
+  <div class="tassel l"></div><div class="tassel r"></div>
+  <div class="hint on" id="h2">Tap to part the curtains<span class="ml">തിരശ്ശീല നീക്കൂ</span></div>
+</div>
+
+<!-- ===== SCENE 3 : NILAVILAKKU ===== -->
+<div class="scene" id="s-lamp">
+  <div class="glow" id="glow"></div>
+  <div class="lamp-title">
+    <h2 class="script">Light the Lamp</h2>
+    <p class="ml">നിലവിളക്ക് തെളിയിച്ച് അനുഗ്രഹിക്കൂ</p>
+  </div>
+  <svg id="lamp" viewBox="0 0 200 320">
+    <defs>
+      <linearGradient id="g" x1="0" x2="1">
+        <stop offset="0" stop-color="#8a6326"/><stop offset=".35" stop-color="#f6dc95"/>
+        <stop offset=".6" stop-color="#d0a24c"/><stop offset="1" stop-color="#7a5520"/>
+      </linearGradient>
+      <radialGradient id="fg" cx=".5" cy=".75" r=".7">
+        <stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffe680"/>
+        <stop offset=".7" stop-color="#ff9a1f"/><stop offset="1" stop-color="#e0480b" stop-opacity=".2"/>
+      </radialGradient>
+    </defs>
+    <!-- finial -->
+    <path d="M100 18 C90 38 92 52 100 66 C108 52 110 38 100 18Z" fill="url(#g)"/>
+    <circle cx="100" cy="16" r="5" fill="url(#g)"/>
+    <!-- dish -->
+    <path d="M24 82 Q100 128 176 82 Q168 70 100 70 Q32 70 24 82Z" fill="url(#g)"/>
+    <ellipse cx="100" cy="80" rx="70" ry="9" fill="#5a3d12" opacity=".55"/>
+    <!-- stem -->
+    <rect x="92" y="104" width="16" height="160" fill="url(#g)"/>
+    <ellipse cx="100" cy="112" rx="18" ry="6" fill="url(#g)"/>
+    <ellipse cx="100" cy="150" rx="22" ry="10" fill="url(#g)"/>
+    <ellipse cx="100" cy="200" rx="16" ry="7" fill="url(#g)"/>
+    <ellipse cx="100" cy="235" rx="26" ry="12" fill="url(#g)"/>
+    <!-- base -->
+    <path d="M60 300 Q64 268 100 260 Q136 268 140 300Z" fill="url(#g)"/>
+    <ellipse cx="100" cy="302" rx="58" ry="10" fill="url(#g)"/>
+    <!-- wicks + flames -->
+    <g id="flames"></g>
+  </svg>
+  <div class="blessing" id="blessing">
+    <p>May this light guide our new beginning</p>
+    <button class="btn" id="toScratch">Continue ›</button>
+  </div>
+  <div class="hint on" id="h3">Tap the lamp 5 times<span class="ml">അഞ്ച് തിരിയും തെളിയിക്കൂ</span></div>
+</div>
+
+<!-- ===== SCENE 4 : SCRATCH ===== -->
+<div class="scene" id="s-scratch">
+  <h2 class="script">Save the Date</h2>
+  <p class="sub">Scratch the gold to reveal the big day</p>
+  <div class="scratch-wrap">
+    <div class="scratch-under">
+      <p class="day" id="sDay"></p>
+      <p class="num" id="sNum"></p>
+      <p class="mon" id="sMon"></p>
+      <p class="time" id="sTime"></p>
+    </div>
+    <canvas id="scratch"></canvas>
+    <div class="finger" id="finger">👆</div>
+  </div>
+  <button class="btn" id="toMain" style="opacity:0;pointer-events:none;transition:opacity 1s">Open Invitation ›</button>
+</div>
+
+<!-- ===== MAIN INVITATION ===== -->
+<main id="main">
+  <section class="hero">
+    <p class="small cinzel">Together with their families</p>
+    <h1 class="script shimmer" id="heroNames"></h1>
+    <p class="date" id="heroDate"></p>
+    <span class="hash" id="hash"></span>
+    <div class="orn">❦</div>
+    <p class="text">With joy in our hearts and the blessings of our elders, we invite you to share in the most beautiful day of our lives.</p>
+  </section>
+
+  <section>
+    <h3 class="sec script shimmer">Counting Down</h3>
+    <p class="sec-sub">until we say "I do"</p>
+    <div class="cd">
+      <div><b id="cd-d">0</b><small>Days</small></div>
+      <div><b id="cd-h">0</b><small>Hours</small></div>
+      <div><b id="cd-m">0</b><small>Mins</small></div>
+      <div><b id="cd-s">0</b><small>Secs</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h3 class="sec script shimmer">Our Story</h3>
+    <p class="sec-sub">Tap the photos to turn the pages</p>
+    <div class="deck" id="deck"></div>
+  </section>
+
+  <section>
+    <h3 class="sec script shimmer">Celebrations</h3>
+    <p class="sec-sub">Tap each card for details</p>
+    <div class="events" id="events"></div>
+  </section>
+
+  <section>
+    <h3 class="sec script shimmer">Dress Code</h3>
+    <p class="sec-sub">Tap a colour</p>
+    <div class="swatches" id="swatches"></div>
+    <p class="sw-name" id="swName"></p>
+  </section>
+
+  <section>
+    <h3 class="sec script shimmer">The Venue</h3>
+    <p class="venue-name" id="vName"></p>
+    <p class="venue-addr" id="vAddr"></p>
+    <iframe class="map" id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <a class="btn ghost" id="dirBtn" target="_blank">📍 Get Directions</a>
+    <a class="btn ghost" id="calBtn" target="_blank">📅 Add to Calendar</a>
+  </section>
+
+  <section>
+    <h3 class="sec script shimmer">Kindly RSVP</h3>
+    <p class="sec-sub" id="rsvpBy"></p>
+    <div class="rsvp">
+      <label>Your name</label>
+      <input id="rName" placeholder="Enter your name">
+      <label>Will you attend?</label>
+      <div class="toggle" id="rAttend">
+        <button class="on" data-v="yes">Joyfully yes</button>
+        <button data-v="no">Sadly no</button>
+      </div>
+      <label>Number of guests</label>
+      <div class="stepper">
+        <button id="minus">−</button><span id="count">2</span><button id="plus">+</button>
+      </div>
+      <button class="btn" id="sendRsvp">Send on WhatsApp</button>
+    </div>
+  </section>
+
+  <section class="finale">
+    <p class="parents" id="parents"></p>
+    <div class="orn">❦</div>
+    <h3 class="script shimmer">See you there!</h3>
+    <p>Your presence is the greatest gift</p>
+    <button class="btn" id="celebrate">🎆 Tap to Celebrate</button><br>
+    <button class="btn ghost" id="replay">↺ Replay Invitation</button>
+  </section>
+
+  <footer>Made with love ♥</footer>
+</main>
+
+<div id="music">♪</div>
+
+<script>
+/* ================================================================
+   ✏️  EDIT ONLY THIS PART FOR EACH NEW COUPLE
+   ================================================================ */
+const WEDDING = {
+  groom: "Rahul",
+  bride: "Anu",
+  hashtag: "#RahulWedsAnu",
+  date: "2027-01-24T10:30:00+05:30",      // wedding date & time (India time)
+  endTime: "2027-01-24T13:30:00+05:30",   // for "Add to Calendar"
+  timeText: "Muhurtham 10:30 AM – 11:15 AM",
+  venueName: "Sree Krishna Auditorium",
+  venueAddress: "East Nada, Guruvayur, Thrissur, Kerala",
+  whatsapp: "919876543210",               // country code + number, no "+"
+  rsvpBy: "Please reply by 10 January 2027",
+  parents: "Son of Mr. Suresh & Mrs. Latha<br>&amp;<br>Daughter of Mr. Mohan & Mrs. Sheela",
+
+  // Our Story — put photo file names in "photo" (upload the photos to GitHub too).
+  // Leave photo empty "" to show a coloured card with the emoji.
+  story: [
+    { photo: "", emoji: "☕", caption: "Where it all began", year: "2019", bg: "linear-gradient(135deg,#f6d6a8,#e79b7a)" },
+    { photo: "", emoji: "🌄", caption: "The Munnar proposal", year: "2025", bg: "linear-gradient(135deg,#a8d8c0,#4f8f7a)" },
+    { photo: "", emoji: "💍", caption: "Our engagement",    year: "2026", bg: "linear-gradient(135deg,#f3c1d0,#b55a7a)" },
+    { photo: "", emoji: "🪔", caption: "Forever begins",    year: "2027", bg: "linear-gradient(135deg,#f9e3a3,#c9963b)" }
+  ],
+
+  events: [
+    { icon: "🌿", name: "Mehendi Night", date: "Sat · 23 Jan 2027", time: "6:00 PM onwards",
+      place: "Bride's residence, Thrissur", note: "Wear something green" },
+    { icon: "🪔", name: "Muhurtham", date: "Sun · 24 Jan 2027", time: "10:30 – 11:15 AM",
+      place: "Sree Krishna Auditorium, Guruvayur", note: "Traditional Kerala attire" },
+    { icon: "🥂", name: "Reception", date: "Sun · 24 Jan 2027", time: "6:30 PM onwards",
+      place: "Grand Ballroom, Thrissur", note: "Dinner & music to follow" }
+  ],
+
+  dressCode: [
+    { color: "#7a0f14", name: "Royal Maroon" },
+    { color: "#d8b46a", name: "Temple Gold" },
+    { color: "#f5efe0", name: "Kasavu Ivory" },
+    { color: "#2f5d3a", name: "Kerala Green" }
+  ]
+};
+/* ================================================================ */
+
+const $ = id => document.getElementById(id);
+const W = WEDDING, wDate = new Date(W.date);
+const guest = new URLSearchParams(location.search).get("to");   // personalised link: ?to=Name
+
+/* ---------- fill in details ---------- */
+$("seal").textContent = W.groom[0] + "&" + W.bride[0];
+$("lnames").textContent = W.groom + " & " + W.bride;
+$("stageNames").innerHTML = `${W.groom}<span>&amp;</span>${W.bride}`;
+$("heroNames").innerHTML = `${W.groom}<span>&amp;</span>${W.bride}`;
+$("hash").textContent = W.hashtag;
+if (guest){ $("envFor").textContent = "A special invitation for"; $("envGuest").textContent = guest; $("dear").textContent = "Dear " + guest + ","; $("rName").value = guest; }
+const fmt = (o) => wDate.toLocaleDateString("en-IN", Object.assign({timeZone:"Asia/Kolkata"}, o));
+$("heroDate").textContent = fmt({weekday:"long", day:"numeric", month:"long", year:"numeric"});
+$("sDay").textContent = fmt({weekday:"long"}).toUpperCase();
+$("sNum").textContent = fmt({day:"2-digit"});
+$("sMon").textContent = fmt({month:"long", year:"numeric"});
+$("sTime").textContent = W.timeText;
+$("vName").textContent = W.venueName;
+$("vAddr").textContent = W.venueAddress;
+const q = encodeURIComponent(W.venueName + ", " + W.venueAddress);
+$("map").src = "https://maps.google.com/maps?q=" + q + "&z=15&output=embed";
+$("dirBtn").href = "https://www.google.com/maps/dir/?api=1&destination=" + q;
+const cal = d => new Date(d).toISOString().replace(/[-:]/g,"").split(".")[0] + "Z";
+$("calBtn").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
+  encodeURIComponent(W.groom + " & " + W.bride + " Wedding") + "&dates=" + cal(W.date) + "/" + cal(W.endTime) +
+  "&location=" + q;
+$("rsvpBy").textContent = W.rsvpBy;
+$("parents").innerHTML = W.parents;
+
+/* ---------- sound (generated, no files needed) ---------- */
+let ac, musicOn = false, musicTimer;
+function audio(){ if(!ac) ac = new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==="suspended") ac.resume(); return ac; }
+function tone(freq, dur=1.4, vol=.12, type="sine", when=0){
+  const a = audio(), t = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t+.02); g.gain.exponentialRampToValueAtTime(.0001, t+dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t+dur+.05);
+}
+function chime(n=0){ const f=[880,988,1109,1319,1480,1760][n%6]; tone(f,1.6,.1); tone(f*2,1,.03); buzz(15); }
+const melody=[523,659,784,880,784,659,587,659,784,659,523,587, 440,523,659,587];
+let mi=0;
+function startMusic(){ if(musicOn) return; musicOn=true; $("music").classList.add("on");
+  musicTimer=setInterval(()=>{ const f=melody[mi++%melody.length]; tone(f,1.8,.045,"triangle"); if(mi%4===1) tone(f/4,2.6,.05,"sine"); },520); }
+function stopMusic(){ musicOn=false; clearInterval(musicTimer); $("music").classList.remove("on"); }
+$("music").onclick = () => musicOn ? stopMusic() : startMusic();
+function buzz(ms){ if(navigator.vibrate) navigator.vibrate(ms); }
+
+/* ---------- particles (confetti / fireworks / bursts) ---------- */
+const fx=$("fx"), cx=fx.getContext("2d"); let parts=[], running=false;
+function size(){ fx.width=innerWidth*devicePixelRatio; fx.height=innerHeight*devicePixelRatio; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+size(); addEventListener("resize", size);
+const COLORS=["#f3d99a","#d8b46a","#fff3c4","#c42029","#ffffff","#e79b7a"];
+function burst(x,y,n=40,speed=6,gravity=.12,shape="dot"){
+  for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, s=Math.random()*speed+1;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(shape==="conf"?4:0),life:1,g:gravity,
+      c:COLORS[i%COLORS.length],r:Math.random()*3+2,shape,rot:Math.random()*6,vr:(Math.random()-.5)*.3}); }
+  if(!running){ running=true; requestAnimationFrame(loop); }
+}
+function confetti(){ for(let i=0;i<5;i++) setTimeout(()=>burst(Math.random()*innerWidth, innerHeight*.3, 35, 7, .18, "conf"), i*150); }
+function fireworks(){ for(let i=0;i<7;i++) setTimeout(()=>{ burst(innerWidth*(.15+Math.random()*.7), innerHeight*(.15+Math.random()*.35), 70, 5, .06); tone(300+Math.random()*500,.6,.05,"sine"); buzz(20);}, i*380); }
+function loop(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts.forEach(p=>{ p.vx*=.98; p.vy=p.vy*.98+p.g; p.x+=p.vx; p.y+=p.vy; p.life-=.012; p.rot+=p.vr;
+    cx.globalAlpha=Math.max(p.life,0); cx.fillStyle=p.c;
+    if(p.shape==="conf"){ cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.fillRect(-p.r,-p.r/2,p.r*2.4,p.r); cx.restore(); }
+    else { cx.beginPath(); cx.arc(p.x,p.y,p.r*p.life+.5,0,7); cx.fill(); } });
+  parts=parts.filter(p=>p.life>0 && p.y<innerHeight+40); cx.globalAlpha=1;
+  if(parts.length) requestAnimationFrame(loop); else { running=false; cx.clearRect(0,0,innerWidth,innerHeight); }
+}
+/* golden sparkle trail under the finger */
+let lastSpark=0;
+addEventListener("pointermove", e=>{ const now=Date.now(); if(now-lastSpark<40) return; lastSpark=now;
+  const s=document.createElement("div"); s.className="spark"; s.style.left=e.clientX-3+"px"; s.style.top=e.clientY-3+"px";
+  document.body.appendChild(s); setTimeout(()=>s.remove(),800); });
+
+/* ---------- scene flow ---------- */
+let step=0;
+function go(id, n){
+  document.querySelectorAll(".scene").forEach(s=>s.classList.remove("active"));
+  $(id).classList.add("active"); step=n;
+  document.querySelectorAll("#progress i").forEach((d,i)=>d.classList.toggle("on", i<=n));
+  if(id==="s-scratch") setupScratch();
+}
+
+// 1. Envelope
+let envOpen=false;
+$("seal").onclick = e => {
+  if(envOpen) return; envOpen=true; startMusic(); chime(0);
+  const r=e.target.getBoundingClientRect(); burst(r.left+r.width/2, r.top+r.height/2, 50, 6, .1);
+  $("envelope").classList.add("open"); $("h1").innerHTML='Tap the letter<span class="ml">കത്ത് തുറക്കൂ</span>';
+};
+$("letter").onclick = () => { if(!envOpen) return; chime(2); go("s-curtain",1); };
+
+// 2. Curtain
+let curtainOpen=false;
+$("s-curtain").onclick = e => {
+  if(curtainOpen || e.target.id==="toLamp") return; curtainOpen=true; chime(1); buzz(40);
+  $("s-curtain").classList.add("open"); $("h2").classList.remove("on");
+  setTimeout(()=>{ confetti(); chime(4); }, 2000);
+};
+$("toLamp").onclick = () => { chime(3); go("s-lamp",2); };
+
+// 3. Nilavilakku — light 5 wicks
+const wicks=[[30,80],[62,86],[100,90],[138,86],[170,80]];
+$("flames").innerHTML = wicks.map(([x,y])=>`
+  <g transform="translate(${x-12} ${y-44})"><g class="flame">
+    <ellipse cx="12" cy="30" rx="16" ry="20" fill="#ffb347" opacity=".25"/>
+    <path class="fl" d="M12 44 C2 34 4 20 12 4 C20 20 22 34 12 44Z" fill="url(#fg)"/>
+  </g></g>`).join("") + wicks.map(([x,y])=>`<rect x="${x-1.5}" y="${y-4}" width="3" height="6" fill="#3a2a1a"/>`).join("");
+let lit=0;
+$("lamp").onclick = e => {
+  if(lit>=5) return;
+  const f=document.querySelectorAll(".flame")[ [2,1,3,0,4][lit] ]; f.classList.add("lit");
+  const r=f.getBoundingClientRect(); burst(r.left+r.width/2, r.top+r.height*.6, 14, 3, .02);
+  chime(lit); lit++;
+  $("glow").style.boxShadow = `0 0 ${60+lit*40}px ${30+lit*30}px rgba(255,170,60,${.08+lit*.05})`;
+  if(lit===5){ $("h3").classList.remove("on"); setTimeout(()=>{ $("blessing").classList.add("on"); tone(523,2.5,.08); tone(659,2.5,.06,"sine",.15); tone(784,2.5,.05,"sine",.3); },500); }
+};
+$("toScratch").onclick = () => { chime(2); go("s-scratch",3); };
+
+// 4. Scratch card
+let scratchReady=false, scratched=false;
+function setupScratch(){
+  if(scratchReady) return; scratchReady=true;
+  const c=$("scratch"), g=c.getContext("2d"), w=c.offsetWidth, h=c.offsetHeight, dpr=devicePixelRatio||1;
+  c.width=w*dpr; c.height=h*dpr; g.scale(dpr,dpr);
+  const grad=g.createLinearGradient(0,0,w,h);
+  grad.addColorStop(0,"#9a7330"); grad.addColorStop(.3,"#f3d99a"); grad.addColorStop(.5,"#c99a45"); grad.addColorStop(.7,"#f6e3a8"); grad.addColorStop(1,"#8a6326");
+  g.fillStyle=grad; g.fillRect(0,0,w,h);
+  for(let i=0;i<500;i++){ g.fillStyle=`rgba(255,255,255,${Math.random()*.25})`; g.fillRect(Math.random()*w,Math.random()*h,1.5,1.5); }
+  g.fillStyle="rgba(61,5,8,.75)"; g.font="600 20px Cinzel, serif"; g.textAlign="center";
+  g.fillText("✦  SCRATCH HERE  ✦", w/2, h/2+7);
+  let down=false, moves=0, lastX, lastY;
+  const pos=e=>{ const r=c.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; };
+  const scratch=(x,y)=>{ g.globalCompositeOperation="destination-out"; g.lineCap="round"; g.lineWidth=42;
+    g.beginPath(); g.moveTo(lastX??x,lastY??y); g.lineTo(x,y); g.stroke(); lastX=x; lastY=y;
+    if(++moves%8===0) check(); if(moves%5===0){ tone(1400+Math.random()*900,.08,.015,"triangle"); buzz(5);} };
+  c.addEventListener("pointerdown",e=>{ down=true; c.setPointerCapture(e.pointerId); $("finger").style.display="none"; const [x,y]=pos(e); lastX=lastY=undefined; scratch(x,y); });
+  c.addEventListener("pointermove",e=>{ if(down){ const [x,y]=pos(e); scratch(x,y);} });
+  c.addEventListener("pointerup",()=>{ down=false; lastX=lastY=undefined; check(); });
+  function check(){
+    if(scratched) return;
+    const d=g.getImageData(0,0,c.width,c.height).data; let clear=0, total=0;
+    for(let i=3;i<d.length;i+=64){ total++; if(d[i]<128) clear++; }
+    if(clear/total>.5){ scratched=true; c.style.opacity=0; setTimeout(()=>c.style.display="none",800);
+      confetti(); chime(4); setTimeout(()=>chime(5),200);
+      const b=$("toMain"); b.style.opacity=1; b.style.pointerEvents="auto"; }
+  }
+}
+$("toMain").onclick = finishIntro;
+$("skip").onclick = finishIntro;
+
+function finishIntro(){
+  document.querySelectorAll(".scene").forEach(s=>{ s.classList.remove("active"); setTimeout(()=>s.style.display="none",1000); });
+  $("skip").style.display="none"; $("progress").style.display="none"; $("music").style.display="flex";
+  document.body.classList.remove("locked"); $("main").classList.add("show");
+  const obs=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting) x.target.classList.add("in"); }),{threshold:.15});
+  document.querySelectorAll("section").forEach(s=>obs.observe(s));
+  if(!petalTimer) petalTimer=setInterval(petal, 600);
+}
+$("replay").onclick = () => location.reload();
+
+/* ---------- countdown ---------- */
+function tick(){
+  let t=Math.max(0, wDate-new Date());
+  const v=[Math.floor(t/864e5), Math.floor(t/36e5)%24, Math.floor(t/6e4)%60, Math.floor(t/1e3)%60];
+  ["cd-d","cd-h","cd-m","cd-s"].forEach((id,i)=>{ const el=$(id); const s=String(v[i]).padStart(2,"0");
+    if(el.textContent!==s){ el.textContent=s; el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip"); } });
+}
+tick(); setInterval(tick,1000);
+
+/* ---------- story deck ---------- */
+const deck=$("deck"); let order=W.story.map((_,i)=>i);
+deck.innerHTML = W.story.map((s,i)=>`
+  <div class="polaroid" data-i="${i}">
+    <div class="ph" style="background:${s.bg}">${s.photo?`<img src="${s.photo}" alt="">`:s.emoji}</div>
+    <span class="yr">${s.year}</span>
+    <p class="cap script">${s.caption}</p>
+  </div>`).join("");
+function layoutDeck(){ order.forEach((idx,pos)=>{ const p=deck.children[idx];
+  p.style.zIndex=10-pos; p.style.transform=`translate(${pos*6}px,${pos*6}px) rotate(${[-3,4,-6,7][pos%4]}deg)`; }); }
+layoutDeck();
+deck.onclick=()=>{ const top=deck.children[order[0]];
+  top.style.transform="translate(120%,-30px) rotate(25deg)"; chime(1);
+  setTimeout(()=>{ order.push(order.shift()); layoutDeck(); },380); };
+
+/* ---------- events ---------- */
+$("events").innerHTML = W.events.map(e=>`
+  <div class="ev"><div class="ev-in">
+    <div class="ev-f"><span class="ico">${e.icon}</span><h4 class="script">${e.name}</h4><p class="d">${e.date}</p><span class="tap">TAP ↻</span></div>
+    <div class="ev-b"><p class="t">${e.time}</p><p class="p">${e.place}</p><p class="n">${e.note}</p></div>
+  </div></div>`).join("");
+document.querySelectorAll(".ev").forEach(ev=>ev.onclick=()=>{ ev.classList.toggle("flipped"); chime(2); });
+
+/* ---------- dress code ---------- */
+$("swatches").innerHTML = W.dressCode.map((d,i)=>`<div class="sw" data-i="${i}" style="background:${d.color}"></div>`).join("");
+document.querySelectorAll(".sw").forEach(sw=>sw.onclick=()=>{
+  document.querySelectorAll(".sw").forEach(x=>x.classList.remove("on")); sw.classList.add("on");
+  $("swName").textContent=W.dressCode[sw.dataset.i].name; chime(+sw.dataset.i); });
+
+/* ---------- RSVP ---------- */
+let attend="yes", count=2;
+document.querySelectorAll("#rAttend button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#rAttend button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); attend=b.dataset.v; chime(1); });
+$("minus").onclick=()=>{ count=Math.max(1,count-1); $("count").textContent=count; buzz(10); };
+$("plus").onclick=()=>{ count=Math.min(10,count+1); $("count").textContent=count; buzz(10); };
+$("sendRsvp").onclick=()=>{
+  const name=$("rName").value.trim()||"A guest";
+  const msg = attend==="yes"
+    ? `Hi! This is ${name}. We'd love to attend ${W.groom} & ${W.bride}'s wedding 🎉 — ${count} guest(s).`
+    : `Hi! This is ${name}. Sadly we can't make it to ${W.groom} & ${W.bride}'s wedding, but sending all our love and blessings 💐`;
+  confetti(); setTimeout(()=>window.open("https://wa.me/"+W.whatsapp+"?text="+encodeURIComponent(msg),"_blank"),700);
+};
+
+/* ---------- finale ---------- */
+$("celebrate").onclick = fireworks;
+
+/* ---------- falling petals ---------- */
+let petalTimer;
+function petal(){ if(document.querySelectorAll(".petal").length>18) return;
+  const p=document.createElement("div"); p.className="petal";
+  p.style.left=Math.random()*100+"vw"; p.style.setProperty("--dx",(Math.random()*120-60)+"px");
+  p.style.background=["#c42029","#e85a6a","#f3d99a"][Math.floor(Math.random()*3)];
+  p.style.animationDuration=6+Math.random()*6+"s"; document.body.appendChild(p); setTimeout(()=>p.remove(),12000); }
+</script>
+</body>
+</html>
